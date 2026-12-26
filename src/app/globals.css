@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  /* md: tablet. lg: full navigation bar. xl: the 1440px design at full size. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 75rem;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #000000;
+  --color-brand: #0b47cb;
+  --color-brand-dark: #08379e;
+  --color-body: #666666;
+  --color-icon: #5f5f5f;
+  --color-surface: #fafafa;
+  --color-line: #e5e5e5;
+  --color-control: #f2f2f2;
+  --color-error: #b3261e;
+
+  --radius-*: initial;
+  --radius-control: 0.1875rem;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* The route draws itself, then the shipment appears at its end. */
+  --animate-draw: draw 1.1s cubic-bezier(0.45, 0, 0.2, 1) both;
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  --animate-arrive: arrive 0.35s 0.85s cubic-bezier(0.2, 0, 0, 1) both;
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  /* Ring around a shipment that is on the move. */
+  --animate-live: live 2.4s ease-out infinite;
+  @keyframes live {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 0;
+      scale: 2;
+    }
+  }
+
+  /* A customer story, when its tab opens. */
+  --animate-story: story 0.45s cubic-bezier(0.2, 0, 0, 1);
+  @keyframes story {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Freeze the page behind the mobile menu and the video window. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    /* Avoids a last line with a single word. */
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-brand));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      /* Endless animations would flicker at this speed. */
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Page column: 1140px wide on desktop, 24px side margins on phones. */
+@utility shell {
+  width: min(100% - 3rem, 71.25rem);
+  margin-inline: auto;
+  @variant md {
+    width: min(100% - 5rem, 71.25rem);
+  }
+  @variant xl {
+    width: min(100% - 3.75rem, 71.25rem);
+  }
+}
+
+/*
+ * The design's grid: 12 columns of 67.5px with 30px gutters. Phones have no
+ * gutters, because everything there spans the full width.
+ */
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  @variant md {
+    column-gap: 1.875rem;
+  }
+}
+
+/* Blue, black and photo backgrounds need a white focus ring. */
+@utility on-dark {
+  --focus-ring: var(--color-white);
+  color: var(--color-white);
+}
+
+/* Text styles from the design: phone, tablet, desktop. */
+@utility type-h1 {
+  font-size: clamp(1.875rem, 10vw, 2.25rem);
+  line-height: 1.2778;
+  font-weight: 700;
+  @variant md {
+    font-size: 3rem;
+    line-height: 1.2084;
+  }
+  @variant xl {
+    font-size: 3.75rem;
+    line-height: 1.2;
+  }
+}
+
+@utility type-h2 {
+  font-size: 1.5rem;
+  line-height: 1.4167;
+  font-weight: 700;
+  @variant md {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  @variant xl {
+    font-size: 3.75rem;
+    line-height: 1.2;
+  }
+}
+
+@utility type-h3 {
+  font-size: 1.5rem;
+  line-height: 1.4167;
+  font-weight: 600;
+  @variant xl {
+    font-size: 2rem;
+    line-height: 1.3125;
+  }
+}
+
+@utility type-cta {
+  font-size: 1.5rem;
+  line-height: 1.4167;
+  font-weight: 700;
+  @variant md {
+    font-size: 2.25rem;
+    line-height: 1.2223;
+  }
+  @variant xl {
+    font-size: 3rem;
+    line-height: 1.2084;
+  }
+}
+
+@utility type-quote {
+  font-size: 1.5rem;
+  line-height: 1.4167;
+  font-weight: 600;
+  @variant md {
+    font-size: 2.25rem;
+    line-height: 1.2223;
+  }
+  @variant xl {
+    font-size: 3rem;
+    line-height: 1.2084;
+  }
+}
+
+@utility type-title {
+  font-size: 1.125rem;
+  line-height: 1.5556;
+  font-weight: 600;
+  @variant xl {
+    font-size: 1.5rem;
+    line-height: 1.4167;
+  }
+}
+
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.625;
+  @variant xl {
+    font-size: 1.125rem;
+    line-height: 1.5556;
+  }
+}
+
+@utility type-stat {
+  font-size: 2.25rem;
+  line-height: 1.2778;
+  font-weight: 700;
+  @variant md {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+  @variant xl {
+    font-size: 4.5rem;
+    line-height: 1.1945;
+  }
+}
