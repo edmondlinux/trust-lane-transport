@@ -2,7 +2,6 @@ import { MdCheck } from "react-icons/md";
 import { ForgetNotice } from "./ForgetNotice";
 
 const notices = {
-  created: "Shipment created. Your customers can track it with this number.",
   changed: "Changes saved. The customer’s page shows them now.",
   deleted: "Shipment deleted.",
 };

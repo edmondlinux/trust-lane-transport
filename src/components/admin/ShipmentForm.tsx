@@ -9,8 +9,10 @@ import { readFields } from "@/lib/admin/fields";
 import { changesIn, toInput, toTyped, type Typed } from "@/lib/admin/shipment-form";
 import type { StaffShipment } from "@/lib/admin/types";
 import { methods, packageGroups, packageTypes } from "@/lib/shipments";
+import { makeTrackingNumber } from "@/lib/tracking/numbers";
 import { sizeUnits, weightUnits } from "@/lib/units";
 import { buttonLook } from "./button";
+import { CopyNumber } from "./CopyNumber";
 import {
   ActionForm,
   CheckField,
@@ -26,6 +28,8 @@ import { RouteFields } from "./RouteFields";
 type Props = {
   /** The shipment to edit. Without it, this makes a new one. */
   shipment?: StaffShipment;
+  /** The tracking number for a new shipment. Later ones are made here. */
+  firstNumber?: string;
   /** Which optional services have their keys. */
   ready: { email: boolean; addressLookup: boolean };
 };
@@ -46,10 +50,29 @@ export function ShipmentForm(props: Props) {
   const [round, setRound] = useState(0);
   // An edit starts from the newest data on every visit. Going back keeps what was typed.
   const visit = props.shipment ? `${bfcacheId} ${props.shipment.updatedAt}` : "new";
-  return <Fields key={`${visit} ${round}`} {...props} onDone={() => setRound(round + 1)} />;
+  const [number, setNumber] = useState(props.firstNumber);
+  const renew = () => setNumber(makeTrackingNumber());
+  return (
+    <Fields
+      key={`${visit} ${round}`}
+      {...props}
+      number={number}
+      onDone={() => {
+        setRound(round + 1);
+        renew();
+      }}
+      onTaken={renew}
+    />
+  );
 }
 
-function Fields({ shipment, ready, onDone }: Props & { onDone: () => void }) {
+function Fields({
+  shipment,
+  number,
+  ready,
+  onDone,
+  onTaken,
+}: Props & { number?: string; onDone: () => void; onTaken: () => void }) {
   const router = useRouter();
   const [start] = useState(() => shipment && toTyped(shipment));
 
@@ -59,7 +82,18 @@ function Fields({ shipment, ready, onDone }: Props & { onDone: () => void }) {
     const input = toInput(typed);
     let next: string;
     if (!shipment || !start) {
-      const created = await api<{ shipment: StaffShipment }>("POST", "/shipments", input);
+      const created = await api<{ shipment: StaffShipment }>("POST", "/shipments", {
+        ...input,
+        trackingNumber: number,
+      }).catch((error) => {
+        if (!(error instanceof ApiProblem) || error.status !== 409) throw error;
+        // Most likely it was saved before, but the answer got lost on the way.
+        onTaken();
+        throw new ApiProblem(
+          `${number} was already used, so this shipment may be saved already. Look in your list first. If it isn’t there, create it again with the new number above.`,
+          409,
+        );
+      });
       next = `/admin/shipments/${created.shipment.id}?notice=created`;
     } else {
       const path = `/shipments/${shipment.id}`;
@@ -77,6 +111,12 @@ function Fields({ shipment, ready, onDone }: Props & { onDone: () => void }) {
 
   return (
     <ActionForm onSave={save} aria-label={shipment ? "Edit shipment" : "New shipment"}>
+      {number && (
+        <Section title="Tracking number" text="It works as soon as the shipment is created.">
+          <CopyNumber number={number} look="quiet" />
+        </Section>
+      )}
+
       <Section title="People" text="They can follow the shipment, and get emails about it.">
         <div className="grid gap-x-7.5 gap-y-12 lg:grid-cols-2">
           <PersonFields

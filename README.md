@@ -52,6 +52,7 @@ Go to `/login`, or use the Login button on any page. While you are logged in, th
 - **The package types** are `packageGroups` in `src/lib/shipments.ts`. Add your own there, but keep the short names that shipments already use.
 - **Emails wait for Gmail.** Until `GMAIL_USER` and `GMAIL_APP_PASSWORD` are set in `.env.local`, they are listed on the shipment's page but not sent. Afterwards, "Send again" sends them.
 - **Every email has the label attached**, as a PDF. It is the customers' label, so it shows no instructions and only parts of the phone numbers and email addresses. It has the details at the moment of sending, also with "Send again".
+- **The tracking number is there before the shipment.** The form for a new shipment shows it at the top, and it opens the tracking page once the shipment is created. Then a window shows it again, with a button to copy it.
 - **Deleting hides a shipment**, for staff and customers. Its record stays in the database.
 
 Nobody gets in without logging in: the API checks it, and so does every function in `src/lib/admin/data.ts` that reads shipments for a page.
@@ -65,6 +66,10 @@ The folder `brand` has the logo for everything outside this website, such as inv
 On the website the logo is `src/components/ui/Logo.tsx`. Its shapes are in `src/content/logo.ts`, and the shipment label uses them too. In `src/app`, `icon.svg` and `favicon.ico` are for the browser tab, `apple-icon.png` for the home screen of a phone and `opengraph-image.jpg` for shared links. The tracking page has a different one, in `src/app/track`. After changing the headline, the logo or the photos, `npm run images:share` draws both again. The emails use `public/images/email-logo.png`.
 
 The Docker container and the local database still have the project's first name, `generix`. No customer sees it.
+
+## Support chat
+
+The chat in the corner of the public pages comes from [Smartsupp](https://www.smartsupp.com). Answer customers and change its colour and texts in your account there. Its key is `smartsuppKey` in `src/content/site.ts`. The login page and the admin area don't have the chat.
 
 ## The pictures at the top of Home
 
@@ -113,4 +118,4 @@ The tracking page draws the route on a dotted map, which needs no key. To show a
 - Set `APP_URL` to `https://trustlanetransport.com` on the server. The links and the logo in the emails and the QR codes on the labels need it.
 - Make a login with your own email address, in place of the first account.
 - In MongoDB Atlas, allow the IP address of your server. Also give the website a database user that can only read and write its own database, not an administrator.
-- Write a privacy notice, because the website has none yet. It should also say that street addresses go to Photon while staff type them.
+- Write a privacy notice, because the website has none yet. It should also say that street addresses go to Photon while staff type them, and that the support chat comes from Smartsupp, which sets cookies and sees which pages somebody visits, with the tracking number in the address.

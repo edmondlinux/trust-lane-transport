@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { buttonLook } from "@/components/admin/button";
+import { CreatedDialog } from "@/components/admin/CreatedDialog";
 import { DeleteShipment } from "@/components/admin/DeleteShipment";
 import { BackLink } from "@/components/admin/FormPage";
 import { History } from "@/components/admin/History";
@@ -55,6 +56,7 @@ async function Shipment({ params, searchParams }: Props) {
   return (
     <>
       <LiveUpdates number={number} updatedAt={shipment.updatedAt} />
+      {notice === "created" && <CreatedDialog number={number} />}
       <section aria-label={number} className="on-dark bg-brand">
         <div className="shell pt-8 pb-14 xl:pb-18">
           <Notice name={notice} />

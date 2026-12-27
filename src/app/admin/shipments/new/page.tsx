@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { FormPage } from "@/components/admin/FormPage";
 import { ShipmentForm } from "@/components/admin/ShipmentForm";
 import { readyServices, requireLogin } from "@/lib/admin/data";
+import { makeTrackingNumber } from "@/lib/tracking/numbers";
 
 export const metadata: Metadata = { title: "New shipment" };
 
@@ -18,5 +19,5 @@ export default function NewShipmentPage() {
 
 async function NewShipment() {
   await requireLogin("/admin/shipments/new");
-  return <ShipmentForm ready={await readyServices()} />;
+  return <ShipmentForm firstNumber={makeTrackingNumber()} ready={await readyServices()} />;
 }

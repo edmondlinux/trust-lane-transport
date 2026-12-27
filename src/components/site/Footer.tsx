@@ -11,6 +11,7 @@ import { LongArrowIcon } from "@/components/ui/icons";
 import { Lines } from "@/components/ui/Lines";
 import { Logo } from "@/components/ui/Logo";
 import { callToAction, footerNav, site, socialLinks } from "@/content/site";
+import { SupportChat } from "./SupportChat";
 import { SupportEmail } from "./SupportEmail";
 
 const socialIcons = {
@@ -22,8 +23,8 @@ const socialIcons = {
   youtube: FaYoutube,
 };
 
-/** Call to action band and footer. Every page ends with it. */
-export function Footer() {
+/** Call to action band, footer and support chat. Every page ends with it. */
+export function Footer({ chat = true }: { chat?: boolean }) {
   return (
     <div className="bg-surface">
       <section aria-labelledby="call-to-action" className="shell">
@@ -96,6 +97,7 @@ export function Footer() {
           )}
         </div>
       </footer>
+      {chat && <SupportChat />}
     </div>
   );
 }

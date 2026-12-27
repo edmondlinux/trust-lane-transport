@@ -1,6 +1,6 @@
-import { randomInt } from "node:crypto";
 import mongoose, { Types, type ClientSession } from "mongoose";
 import { closedStatuses, statuses, type Status } from "@/lib/shipments";
+import { makeTrackingNumber } from "@/lib/tracking/numbers";
 import { findCity } from "../cities";
 import { formatDate, queueEmails, type Update } from "../email";
 import { env } from "../env";
@@ -27,14 +27,6 @@ import type {
 import { lastReached, placeName } from "./tree";
 
 export type Change = { shipment: Shipment & { _id: Types.ObjectId }; emailIds: Types.ObjectId[] };
-
-/** Without 0, 1, I and O, which are easy to mix up. 12 characters can't be guessed. */
-const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-function newTrackingNumber() {
-  const part = () =>
-    Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join("");
-  return `TLT-${part()}-${part()}-${part()}`;
-}
 
 /**
  * Fills in missing coordinates: the address with Mapbox, or else the city from the
@@ -86,14 +78,19 @@ async function change(id: string, apply: (shipment: ShipmentDoc) => Outcome): Pr
   });
 }
 
+const numberTaken = () =>
+  new ApiError(409, "number_taken", "There already is a shipment with this tracking number.");
+
 export async function createShipment(input: CreateInput, actor: string) {
-  const { from, via, to, notify, ...fields } = input;
+  const { from, via, to, notify, trackingNumber = makeTrackingNumber(), ...fields } = input;
+  // Checked first so that sending a form twice doesn't cost map lookups.
+  if (await Shipments.exists({ trackingNumber })) throw numberTaken();
   const { located, warnings } = await locate([from, ...via, to]);
   const now = new Date();
   const saved = await mongoose.connection.transaction(async (session) => {
     const shipment = new Shipments({
       ...fields,
-      trackingNumber: newTrackingNumber(),
+      trackingNumber,
       status: "pending",
       route: located,
     });
@@ -115,6 +112,12 @@ export async function createShipment(input: CreateInput, actor: string) {
       },
       session,
     );
+  }).catch((error) => {
+    // Sent twice at the same moment. The number is the only thing that must be unique.
+    if (error instanceof mongoose.mongo.MongoServerError && error.code === 11000) {
+      throw numberTaken();
+    }
+    throw error;
   });
   return { ...saved, warnings };
 }

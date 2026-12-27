@@ -41,7 +41,8 @@ export default function LoginPage() {
           </div>
         </section>
       </main>
-      <Footer />
+      {/* No chat: a script from another website has no business where staff type their password. */}
+      <Footer chat={false} />
     </>
   );
 }

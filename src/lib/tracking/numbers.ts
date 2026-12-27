@@ -6,6 +6,19 @@ function isValid(number: string) {
   return number.length >= 8 && number.length <= 30 && validNumber.test(number);
 }
 
+/** Without 0, 1, I and O, which are easy to mix up. */
+const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+/** What a number for a new shipment looks like. */
+export const newNumber = new RegExp(`^TLT(-[${alphabet}]{4}){3}$`);
+
+/** Makes a number for a new shipment. 12 random characters can't be guessed. */
+export function makeTrackingNumber() {
+  // There are 32 letters and digits, so every byte is as likely to give each of them.
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  const text = Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
+  return `TLT-${text.slice(0, 4)}-${text.slice(4, 8)}-${text.slice(8)}`;
+}
+
 /**
  * Our own numbers get their dashes back, however they were typed: TLT-7K3M-Q9XP-2HTV.
  * Shipments from before the company had its name start with GNX.

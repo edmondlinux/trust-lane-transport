@@ -101,7 +101,7 @@ sets `trustlane_staff`, which ends at the same time. It only tells the website t
 | Request | Notes |
 |---|---|
 | `GET /api/shipments` | `q`, `status`, `late=true`, `method`, `sort`, `page`, `limit`. `sort` is `newest`, `oldest`, `updated`, or `eta` for only those that still have to arrive |
-| `POST /api/shipments` | Create. Answers `{ shipment, warnings }` |
+| `POST /api/shipments` | Create. Answers `{ shipment, warnings }`. `trackingNumber` is optional: the form sends the one it already showed. `409` when it was used before |
 | `GET /api/shipments/stats` | `{ total, active, overdue, byStatus }` |
 | `GET /api/shipments/{id}` | `{ shipment, transitTree }` |
 | `PATCH /api/shipments/{id}` | Each field sent replaces that whole field. `eta: null` removes it |

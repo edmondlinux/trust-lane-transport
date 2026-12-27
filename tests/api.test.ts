@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto";
 import { after, before, test } from "node:test";
 import mongoose, { Types } from "mongoose";
 import type { ShipmentMap, Tracking } from "@/lib/shipments";
+import { makeTrackingNumber } from "@/lib/tracking/numbers";
 import { hashPassword } from "@/server/auth";
 import { connectDb } from "@/server/db";
 import { env } from "@/server/env";
@@ -157,6 +158,27 @@ test("create", async () => {
   assert.match(number, /^TLT(-[2-9A-HJ-NP-Z]{4}){3}$/);
   assert.equal(body.shipment.status, "pending");
   assert.deepEqual(body.warnings, []);
+});
+
+test("a tracking number that was made before the shipment", async () => {
+  const trackingNumber = makeTrackingNumber();
+  // The same form sent several times at once makes one shipment.
+  const answers = await Promise.all(
+    [1, 2, 3].map(() =>
+      call("POST", "/shipments", { ...input(), shipper: { ...input().shipper, company: "Other" }, trackingNumber }),
+    ),
+  );
+  assert.deepEqual(answers.map(({ status }) => status).sort(), [201, 409, 409]);
+  const { shipment } = answers.find(({ status }) => status === 201)!.body;
+  created.push(shipment.id);
+  assert.equal(shipment.trackingNumber, trackingNumber);
+  const again = await call("POST", "/shipments", { ...input(), trackingNumber });
+  assert.equal(again.body.error.code, "number_taken");
+  for (const wrong of ["TLT-1", "TLT-0000-1111-OOOO", trackingNumber.toLowerCase(), { $ne: 1 }]) {
+    const answer = await call("POST", "/shipments", { ...input(), trackingNumber: wrong });
+    assert.equal(answer.status, 400, JSON.stringify(wrong));
+  }
+  assert.equal((await call("PATCH", `/shipments/${shipment.id}`, { trackingNumber: makeTrackingNumber() })).status, 400);
 });
 
 test("list, search and stats", async () => {

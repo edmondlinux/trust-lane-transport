@@ -16,6 +16,9 @@ export const site = {
 /** Customers write here, and their replies to our emails go here too. */
 export const supportEmail = "support@trustlanetransport.com";
 
+/** The chat on the website, from the account at smartsupp.com. Every browser gets it, so it's no secret. */
+export const smartsuppKey = "4a3f89d1391b04902c7db2e993361f6ef7286781";
+
 /**
  * FILL IN before launch: your own profiles, such as
  * { network: "instagram", label: "Instagram", href: "https://www.instagram.com/…" }.

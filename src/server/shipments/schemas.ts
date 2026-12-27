@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { methodKeys, packageTypeKeys, statusKeys, type LngLat } from "@/lib/shipments";
+import { newNumber } from "@/lib/tracking/numbers";
 import { sizeUnitKeys, weightUnitKeys } from "@/lib/units";
 
 const text = (max: number) => z.string().trim().min(1, "This can't be empty.").max(max);
@@ -84,6 +85,8 @@ const details = z.strictObject({
 const notifications = z.strictObject({ shipper: z.boolean(), receiver: z.boolean() });
 
 export const createShipment = z.strictObject({
+  /** The form shows it before the shipment exists. A new one is made when left out. */
+  trackingNumber: z.string().regex(newNumber, "This is not a number for a new shipment.").optional(),
   shipper: party,
   receiver: party,
   details,
