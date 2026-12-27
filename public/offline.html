@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b47cb" />
+    <title>No internet | Trust Lane Transport</title>
+    <!-- Everything is in this file, because nothing else loads without internet. -->
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        background: #0b47cb;
+        color: #fff;
+        font: 1.0625rem/1.6 Inter, system-ui, sans-serif;
+      }
+      main {
+        max-width: 26rem;
+        padding: 2rem 1.5rem;
+        text-align: center;
+      }
+      svg {
+        width: 4rem;
+      }
+      h1 {
+        margin: 1.5rem 0 0.5rem;
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 1.75rem;
+      }
+      a {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 3px;
+        background: #fff;
+        color: #000;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 55.88 56" fill="currentColor" aria-hidden="true">
+        <path
+          d="M2.88 0H55.88L53 12H0ZM16.85 39.15H31.47L29.93 56H10.85ZM21.96 24.82H32.78L31.99 33.37H18.91ZM24.96 16.4H33.54L33.07 21.57H23.12Z"
+        />
+      </svg>
+      <h1>You’re offline</h1>
+      <p>Check your internet connection, then try again.</p>
+      <!-- An empty address is the page somebody wanted. -->
+      <a href="">Try again</a>
+    </main>
+  </body>
+</html>

@@ -65,6 +65,10 @@ The folder `brand` has the logo for everything outside this website, such as inv
 
 On the website the logo is `src/components/ui/Logo.tsx`. Its shapes are in `src/content/logo.ts`, and the shipment label uses them too. In `src/app`, `icon.svg` and `favicon.ico` are for the browser tab, `apple-icon.png` for the home screen of a phone and `opengraph-image.jpg` for shared links. The tracking page has a different one, in `src/app/track`. After changing the headline, the logo or the photos, `npm run images:share` draws both again. The emails use `public/images/email-logo.png`.
 
+### As an app
+
+People can install the website on a phone or computer. `src/app/manifest.ts` has its name, colours and shortcuts. `npm run images:icons` draws its icons in `public/icons` from the logo. `public/sw.js` shows `public/offline.html` when there is no internet, and keeps nothing else on the device. It only runs after `npm run build`, and installing needs `https` (or `localhost`).
+
 The Docker container and the local database still have the project's first name, `generix`. No customer sees it.
 
 ## Support chat

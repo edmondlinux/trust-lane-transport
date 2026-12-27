@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { site } from "@/content/site";
+import { OfflineHelper } from "@/components/site/OfflineHelper";
+import { brandBlue, site } from "@/content/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -9,9 +10,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
+  // The name under the icon on an iPhone.
+  appleWebApp: { title: site.shortName },
   // Shared links also show the picture `opengraph-image.jpg`. The tracking page has its own.
   openGraph: { siteName: site.name, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: brandBlue };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -24,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <OfflineHelper />
       </body>
     </html>
   );

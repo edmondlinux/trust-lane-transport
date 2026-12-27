@@ -12,7 +12,8 @@
     "check:keys": "tsx --env-file=.env.local scripts/check-keys.ts",
     "test:api": "tsx --env-file=.env.local --test tests/*.test.ts",
     "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
-    "images:share": "tsx scripts/make-share-images.ts"
+    "images:share": "tsx scripts/make-share-images.ts",
+    "images:icons": "tsx scripts/make-app-icons.ts"
   },
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",

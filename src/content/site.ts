@@ -5,6 +5,8 @@ const name = "Trust Lane Transport";
 export const site = {
   /** All pages and emails take the name from here. */
   name,
+  /** Under the icon on a phone, where there is little room. */
+  shortName: "Trust Lane",
   /** Without "https://". Customers can type it. */
   domain: "trustlanetransport.com",
   description: `${name} ships pets, reptiles, cars, cargo and parcels to every part of the world, by air, sea, road and rail.`,
@@ -12,6 +14,9 @@ export const site = {
     "We ship animals, vehicles, cargo and parcels to every part of the world, by air, sea, road and rail.",
   copyright: `© 2026 ${name}. All rights reserved.`,
 };
+
+/** For the bars that phones draw around the website. The same as in `globals.css`. */
+export const brandBlue = "#0b47cb";
 
 /** Customers write here, and their replies to our emails go here too. */
 export const supportEmail = "support@trustlanetransport.com";
