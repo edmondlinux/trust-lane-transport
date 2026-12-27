@@ -10,7 +10,7 @@ For the pictures the Figma design has, "Same as design" means it is the photo th
 | File | Used on | Source | Photographer | Match |
 |---|---|---|---|---|
 | `stacked-containers.jpg` | About hero | <https://unsplash.com/photos/pile-of-colorful-intermodal-containers-aL6tG-j-E4Y> | Jonas Smith | Same as design |
-| `testimonial-port-cranes.jpg` | Home and About, customer stories | <https://unsplash.com/photos/a-large-crane-next-to-a-body-of-water-P6ajcoUR9r0> | Mohamed Aslan | Replacement |
+| `testimonial-port-cranes.jpg` | Home and About, partners | <https://unsplash.com/photos/a-large-crane-next-to-a-body-of-water-P6ajcoUR9r0> | Mohamed Aslan | Replacement |
 | `article-container-yard.jpg` | Locations | <https://unsplash.com/photos/intermodal-containers-on-dock-eqwFWHfQipg> | CHUTTERSNAP | Same as design |
 | `article-container-ship.jpg` | Articles | <https://unsplash.com/photos/brown-and-white-concrete-building-beside-body-of-water-during-daytime-JXS6ZtOVZZw> | Anil Reddy | Same as design |
 | `article-freight-train.jpg` | Services | <https://unsplash.com/photos/white-and-brown-train-in-railroad-in-forest-ySg3oPpNwOM> | Wil Stewart | Same as design |
@@ -83,5 +83,5 @@ The label is written in [Inter](https://rsms.me/inter/) by Rasmus Andersson, und
 - The icons in `src/components/ui/icons.tsx` (haul truck, fast parcel, arrow, menu and map pin) were drawn for this project.
 - The social icons, and the Airbnb and Shopify logos, are from Font Awesome Free (CC BY 4.0), through `react-icons`.
 - The Trust Lane Transport logo in `src/content/logo.ts`, in `brand` and in the icons was drawn for this project. Its lettering is outlined from Instrument Sans Bold (SIL Open Font License 1.1).
-- `src/app/opengraph-image.png` shows the logo in front of `hero/cover.png`.
-- **Replace before launch:** the Amazon, Creative Market, Airbnb and Shopify logos on the Home and About pages are trademarks of their owners. They are stand-ins from the design, kept together in `src/components/sections/BrandLogos.tsx`. The word "Creative" in one of them is outlined from Lobster (SIL Open Font License 1.1).
+- `src/app/opengraph-image.jpg` shows the logo beside `red-tanker.jpg`, `hero/pets.jpg` and `hero/cars.jpg`.
+- **Replace before launch:** the Amazon, Creative Market, Airbnb and Shopify logos on the Home and About pages are trademarks of our partners. They are redrawn stand-ins for the official files, kept together in `src/components/sections/BrandLogos.tsx`. The word "Creative" in one of them is outlined from Lobster (SIL Open Font License 1.1).

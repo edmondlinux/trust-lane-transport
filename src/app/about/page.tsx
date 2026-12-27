@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { VideoButton } from "@/components/about/VideoButton";
-import { CustomerStories } from "@/components/sections/CustomerStories";
+import { Partners } from "@/components/sections/Partners";
 import { Faq } from "@/components/sections/Faq";
 import { GlobalMap } from "@/components/sections/GlobalMap";
 import { LatestArticles } from "@/components/sections/LatestArticles";
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <WhyChooseUs />
         <Tools />
         <GlobalMap />
-        <CustomerStories />
+        <Partners />
         <LatestArticles />
         <Faq />
       </main>

@@ -32,6 +32,8 @@ const escapes: Record<string, string> = {
 };
 const escape = (value: string) => value.replace(/[&<>"']/g, (character) => escapes[character]);
 
+const labelNote = "The shipment label is attached as a PDF.";
+
 export function writeEmail(shipment: Shipment, update: Update, name: string) {
   const from = shipment.route[0];
   const to = shipment.route.at(-1)!;
@@ -57,6 +59,7 @@ export function writeEmail(shipment: Shipment, update: Update, name: string) {
       ...(update.note ? [update.note] : []),
       rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
       `Track it: ${link}`,
+      labelNote,
       `Questions? Reply to this email, or write to ${supportEmail}.`,
       site.name,
     ].join("\n\n"),
@@ -73,7 +76,8 @@ ${update.note ? `<p style="margin:0 0 20px;font-size:16px;line-height:26px;color
 ${rows.map(([label, value]) => `<tr><td style="padding:10px 12px 10px 0;border-top:1px solid #e5e5e5;color:#666">${label}</td><td style="padding:10px 0;border-top:1px solid #e5e5e5;font-weight:600">${escape(value)}</td></tr>`).join("\n")}
 </table>
 <p style="margin:28px 0 0"><a href="${escape(link)}" style="display:inline-block;background:#0b47cb;color:#fff;text-decoration:none;padding:14px 24px;font-size:16px;font-weight:600">Track shipment</a></p>
-<p style="margin:28px 0 0;font-size:14px;line-height:22px;color:#666">Questions? Reply to this email, or write to <a href="mailto:${supportEmail}" style="color:#0b47cb">${supportEmail}</a>.</p>
+<p style="margin:28px 0 0;font-size:14px;line-height:22px;color:#666">${labelNote}</p>
+<p style="margin:8px 0 0;font-size:14px;line-height:22px;color:#666">Questions? Reply to this email, or write to <a href="mailto:${supportEmail}" style="color:#0b47cb">${supportEmail}</a>.</p>
 </td></tr></table></td></tr></table></body></html>`,
   };
 }
@@ -101,7 +105,10 @@ export async function queueEmails(
   return saved.map(({ _id }) => _id);
 }
 
-/** Sends one saved email and records how it went. Returns null if it is already being sent. */
+/**
+ * Sends one saved email with the shipment's label, and records how it went. Returns null if it
+ * is already being sent.
+ */
 export async function deliver(id: Types.ObjectId | string) {
   const stuckSince = new Date(Date.now() - 5 * 60 * 1000);
   const email = await Emails.findOneAndUpdate(
@@ -119,6 +126,9 @@ export async function deliver(id: Types.ObjectId | string) {
   }
   email.attempts += 1;
   try {
+    // The code that makes PDF files is big, so it only loads when there is something to send.
+    const { labelFile } = await import("./label");
+    const label = await labelFile(email.shipmentId);
     await gmailTransport(gmail).sendMail({
       from: { name: site.name, address: gmail.user },
       replyTo: { name: site.name, address: supportEmail },
@@ -126,6 +136,7 @@ export async function deliver(id: Types.ObjectId | string) {
       subject: email.subject,
       text: email.text,
       html: email.html,
+      attachments: label ? [label] : [],
     });
     email.status = "sent";
     email.sentAt = new Date();

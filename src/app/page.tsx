@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { HeroBook } from "@/components/hero/HeroBook";
 import { HomeMotion } from "@/components/motion/HomeMotion";
-import { CustomerStories } from "@/components/sections/CustomerStories";
+import { Partners } from "@/components/sections/Partners";
 import { Faq } from "@/components/sections/Faq";
 import { GlobalMap } from "@/components/sections/GlobalMap";
 import { LatestArticles } from "@/components/sections/LatestArticles";
@@ -100,7 +100,7 @@ export default function HomePage() {
         <WhyChooseUs />
         <Tools />
         <GlobalMap />
-        <CustomerStories />
+        <Partners />
 
         <section
           aria-labelledby="life-heading"

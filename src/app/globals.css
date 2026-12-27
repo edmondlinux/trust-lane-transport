@@ -53,15 +53,6 @@
       scale: 2;
     }
   }
-
-  /* A customer story, when its tab opens. */
-  --animate-story: story 0.45s cubic-bezier(0.2, 0, 0, 1);
-  @keyframes story {
-    from {
-      opacity: 0;
-      translate: 0 0.75rem;
-    }
-  }
 }
 
 @layer base {

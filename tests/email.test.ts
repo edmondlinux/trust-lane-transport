@@ -1,17 +1,36 @@
 /** Checks sending against the database, with a stand-in for Gmail. */
 import assert from "node:assert/strict";
+import { writeFile } from "node:fs/promises";
 import { after, before, mock, test } from "node:test";
 import mongoose, { Types } from "mongoose";
 import nodemailer from "nodemailer";
 import { supportEmail } from "@/content/site";
 import { connectDb } from "@/server/db";
 import { deliver } from "@/server/email";
-import { Emails } from "@/server/models";
+import { Emails, Shipments } from "@/server/models";
 
 const shipmentId = new Types.ObjectId();
-before(connectDb);
+const trackingNumber = `TLT-TEST-MAIL-${String(shipmentId).slice(-4).toUpperCase()}`;
+before(async () => {
+  await connectDb();
+  const person = { email: "person@example.com", phone: "555 0100 200", country: "China" };
+  await Shipments.create({
+    _id: shipmentId,
+    trackingNumber,
+    shipper: { ...person, name: "Ana Sender", city: "Jakarta" },
+    // Inter has none of these letters, so this also needs the fonts of this computer.
+    receiver: { ...person, name: "王小明", address: "شارع الملك ๑๒", city: "北京" },
+    details: { description: "Vases", pieces: 1, weightKg: 1, instructions: "Secret door code" },
+    method: "air",
+    route: [
+      { city: "Jakarta", country: "Indonesia" },
+      { city: "Beijing", country: "China" },
+    ],
+  });
+});
 after(async () => {
   await Emails.deleteMany({ shipmentId });
+  await Shipments.deleteOne({ _id: shipmentId });
   await mongoose.disconnect();
 });
 
@@ -47,9 +66,18 @@ test("sending through Gmail records what happened", async () => {
   assert.equal(saved?.status, "sent");
   assert.equal(saved?.error, undefined);
   assert.ok(saved?.sentAt);
-  type Message = Record<"from" | "replyTo", { address: string }> & { to: string };
-  const { from, replyTo, to } = sendMail.mock.calls[0].arguments[0] as Message;
+  type Message = Record<"from" | "replyTo", { address: string }> & {
+    to: string;
+    attachments: { filename: string; content: Buffer; contentType: string }[];
+  };
+  const { from, replyTo, to, attachments } = sendMail.mock.calls[0].arguments[0] as Message;
   assert.equal(from.address, "sender@example.com");
   assert.equal(replyTo.address, supportEmail);
   assert.equal(to, "person@example.com");
+  assert.equal(attachments.length, 1);
+  const [{ filename, content, contentType }] = attachments;
+  assert.equal(filename, `shipment-label-${trackingNumber}.pdf`);
+  assert.equal(contentType, "application/pdf");
+  assert.equal(content.subarray(0, 5).toString(), "%PDF-");
+  if (process.env.SAVE_LABEL) await writeFile(process.env.SAVE_LABEL, content);
 });

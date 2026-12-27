@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  // Shared links also show the picture `opengraph-image.png`.
+  // Shared links also show the picture `opengraph-image.jpg`. The tracking page has its own.
   openGraph: { siteName: site.name, type: "website" },
 };
 

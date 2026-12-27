@@ -2,8 +2,8 @@ import { FaAirbnb, FaShopify } from "react-icons/fa";
 import { cx } from "@/lib/cx";
 
 /*
- * REPLACE BEFORE LAUNCH. These are simple stand-ins for four trademarked logos.
- * Swap each one for the official file once you have permission to use it.
+ * REPLACE BEFORE LAUNCH. These are simple stand-ins for the logos of our four partners.
+ * Swap each one for the official file that the partner gives us.
  */
 
 /** "Creative", outlined from the Lobster typeface, so nobody has to download it for one word. */

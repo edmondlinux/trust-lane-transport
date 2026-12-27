@@ -51,6 +51,7 @@ Go to `/login`, or use the Login button on any page. While you are logged in, th
 - **Every shipment has a label.** "Download shipment label" makes a PDF of 4 × 6 inches, the paper of label printers. Yours has everything about the shipment, with the value, the instructions, and the phone numbers and email addresses in full. Customers have the same button on their tracking page, but their label only has what that page shows: no instructions, and phone numbers and email addresses partly hidden. The QR code opens the tracking page at `APP_URL`. While that is `localhost`, the code opens trustlanetransport.com, because a phone can't open a website on your computer.
 - **The package types** are `packageGroups` in `src/lib/shipments.ts`. Add your own there, but keep the short names that shipments already use.
 - **Emails wait for Gmail.** Until `GMAIL_USER` and `GMAIL_APP_PASSWORD` are set in `.env.local`, they are listed on the shipment's page but not sent. Afterwards, "Send again" sends them.
+- **Every email has the label attached**, as a PDF. It is the customers' label, so it shows no instructions and only parts of the phone numbers and email addresses. It has the details at the moment of sending, also with "Send again".
 - **Deleting hides a shipment**, for staff and customers. Its record stays in the database.
 
 Nobody gets in without logging in: the API checks it, and so does every function in `src/lib/admin/data.ts` that reads shipments for a page.
@@ -61,7 +62,7 @@ The name, the domain and the email address are at the top of `src/content/site.t
 
 The folder `brand` has the logo for everything outside this website, such as invoices and social media: `logo` for light backgrounds, `logo-white` for dark ones, and `icon` for profile pictures. The SVG files stay sharp at any size, and the PNG files open everywhere.
 
-On the website the logo is `src/components/ui/Logo.tsx`. Its shapes are in `src/content/logo.ts`, and the shipment label uses them too. In `src/app`, `icon.svg` and `favicon.ico` are for the browser tab, `apple-icon.png` for the home screen of a phone and `opengraph-image.png` for shared links. The emails use `public/images/email-logo.png`.
+On the website the logo is `src/components/ui/Logo.tsx`. Its shapes are in `src/content/logo.ts`, and the shipment label uses them too. In `src/app`, `icon.svg` and `favicon.ico` are for the browser tab, `apple-icon.png` for the home screen of a phone and `opengraph-image.jpg` for shared links. The tracking page has a different one, in `src/app/track`. After changing the headline, the logo or the photos, `npm run images:share` draws both again. The emails use `public/images/email-logo.png`.
 
 The Docker container and the local database still have the project's first name, `generix`. No customer sees it.
 
@@ -97,8 +98,8 @@ The tracking page draws the route on a dotted map, which needs no key. To show a
 
 **Replace.** This is sample content from the design:
 
-- The customer quotes in `src/content/testimonials.ts`, and `quotes` at the end of `src/content/services.ts`. Some of them say "Placeholder quote" on the website.
-- The brand logos in `src/components/sections/BrandLogos.tsx`. They are other companies' trademarks.
+- The customer quotes on the Services page: `quotes` at the end of `src/content/services.ts`. Two of them say "Placeholder quote" on the website.
+- The partner logos in `src/components/sections/BrandLogos.tsx` are redrawn. Put the official files there, as your partners want their logos shown. The list of partners is `src/content/partners.ts`.
 
 **Check.** The texts say what you ship, how it works, what customers have to do and what can't be sent. Make sure that you can keep all of it:
 

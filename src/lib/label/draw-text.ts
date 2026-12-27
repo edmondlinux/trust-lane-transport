@@ -10,10 +10,22 @@ const letters = new Intl.Segmenter("en", { granularity: "grapheme" });
  * Writes with the fonts of this computer, so that names and addresses in Chinese, Arabic, Thai
  * and all other scripts are on the label too.
  */
-export const drawText: DrawText = (text, { width, size, bold, lines }) => {
-  const canvas = document.createElement("canvas");
+export const drawText: DrawText = (text, style) =>
+  drawOn(
+    document.createElement("canvas"),
+    getComputedStyle(document.body).fontFamily,
+    text,
+    style,
+  );
+
+/** The same on any canvas. The server has its own kind, for the labels in emails. */
+export function drawOn(
+  canvas: HTMLCanvasElement,
+  fontFamily: string,
+  text: string,
+  { width, size, bold, lines }: Parameters<DrawText>[1],
+): ReturnType<DrawText> {
   const context = canvas.getContext("2d", { alpha: false })!;
-  const { fontFamily } = getComputedStyle(document.body);
   const font = `${bold ? 700 : 400} ${size * sharpness}px ${fontFamily}`;
   context.font = font;
   const fits = (row: string) => context.measureText(row.trimEnd()).width <= width * sharpness;
@@ -44,7 +56,7 @@ export const drawText: DrawText = (text, { width, size, bold, lines }) => {
       return canvas.toDataURL();
     },
   };
-};
+}
 
 /** Breaks a text into rows, also in Chinese, Japanese and Thai, which have no spaces. */
 function wrap(text: string, fits: (row: string) => boolean) {

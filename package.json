@@ -11,9 +11,11 @@
     "user:create": "tsx --env-file=.env.local scripts/create-user.ts",
     "check:keys": "tsx --env-file=.env.local scripts/check-keys.ts",
     "test:api": "tsx --env-file=.env.local --test tests/*.test.ts",
-    "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.ts"
+    "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
+    "images:share": "tsx scripts/make-share-images.ts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "gsap": "^3.15.1",
     "mapbox-gl": "^3.37.1",
     "mongoose": "^9.13.6",

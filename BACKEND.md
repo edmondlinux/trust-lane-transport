@@ -164,4 +164,7 @@ The shipper and receiver get one when a shipment is created, its status changes,
 or leaves a stop, or its estimated arrival changes. Turn it off per person with the shipment's
 `notifications`, or for one change with `notify: false`. Position updates never send email.
 Emails skipped before Gmail was set up are not sent later by themselves; use resend.
+Each has the customers' label attached, which `src/server/label.ts` makes while sending. If that
+fails, the email is recorded as `failed` and can be sent again. Names in other scripts, such as
+Chinese or Arabic, need a font on the server that has those letters (on Linux: the Noto fonts).
 They come from `GMAIL_USER`. Replies go to `supportEmail` in `src/content/site.ts`.
