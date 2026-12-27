@@ -47,7 +47,7 @@ export function RouteFields({ start, addressLookup }: { start?: Typed; addressLo
         };
         return (
           <Point key={key} mark="stop">
-            <fieldset>
+            <fieldset className="min-w-0">
               <legend className="float-left mb-4 text-base/7 font-semibold">Stop {number}</legend>
               <div className="float-right -mr-2 flex">
                 <IconButton
@@ -85,7 +85,7 @@ export function RouteFields({ start, addressLookup }: { start?: Typed; addressLo
                   addressLookup={addressLookup}
                   autoFocus={!hub}
                 />
-                <div className="grid gap-x-4 gap-y-5 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-2">
                   <MethodField label="Gets there by" name={`${path}.method`} value={hub?.method} />
                   <TextField
                     label="Planned arrival"

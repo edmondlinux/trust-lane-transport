@@ -9,8 +9,8 @@ export function AdminHeader({ name }: { name: ReactNode }) {
   return (
     <header className="on-dark border-b border-white/15 bg-brand text-sm">
       <div className="shell flex h-[5.4375rem] items-center gap-6 md:gap-10">
-        <Link href="/admin" aria-label={`${site.name} shipments`}>
-          <Logo white className="h-[2.625rem]" />
+        <Link href="/admin" aria-label={`${site.name} shipments`} className="min-w-0">
+          <Logo white className="h-[2.625rem] max-w-full" />
         </Link>
         <nav aria-label="Admin" className="max-md:hidden">
           <ul className="flex gap-8">

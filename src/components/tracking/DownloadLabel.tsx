@@ -54,7 +54,7 @@ export function DownloadLabel({ label }: { label: LabelContents }) {
 
   return (
     <>
-      <button type="button" onClick={download} className={buttonLook("white", "min-w-58")}>
+      <button type="button" onClick={download} className={buttonLook("white", "min-w-[min(100%,14.5rem)]")}>
         <MdOutlineFileDownload aria-hidden className="size-5" />
         {state === "busy" ? messages.busy : "Download shipment label"}
       </button>

@@ -19,7 +19,7 @@ export function CopyNumber({
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <p className="text-xl/8 font-semibold whitespace-nowrap select-all">{number}</p>
+        <p className="text-xl/8 font-semibold select-all">{number}</p>
         <button
           type="button"
           autoFocus={autoFocus}

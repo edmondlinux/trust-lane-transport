@@ -81,7 +81,7 @@ async function Shipments({ searchParams }: Props) {
       </div>
       <section aria-label="Results" className="col-span-12 lg:col-span-9">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5">
-          <p role="status" className="type-title max-lg:order-last">
+          <p role="status" className="min-w-0 type-title wrap-anywhere max-lg:order-last">
             {total.toLocaleString("en-GB")} {total === 1 ? "shipment" : "shipments"}
             {view.q && ` for “${view.q}”`}
           </p>

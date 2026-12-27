@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LeaveChat } from "@/components/admin/LeaveChat";
 import { LoginForm } from "@/components/admin/LoginForm";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -42,6 +43,7 @@ export default function LoginPage() {
         </section>
       </main>
       {/* No chat: a script from another website has no business where staff type their password. */}
+      <LeaveChat />
       <Footer chat={false} />
     </>
   );

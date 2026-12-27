@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { LeaveChat } from "@/components/admin/LeaveChat";
 import { site } from "@/content/site";
 import { findStaff } from "@/lib/admin/data";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <>
+      <LeaveChat />
       <AdminHeader
         name={
           <Suspense>
